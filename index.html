@@ -4,356 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Y khoa · Covest</title>
-<meta name="claude:search" content="Thư viện kiến thức y khoa tiếng Việt, tra cứu theo chủ đề bệnh học và điều trị. Trang mở đầu bằng chuyên đề bệnh Whitmore (melioidosis): dịch tễ, lâm sàng, chẩn đoán vi sinh, phác đồ kháng sinh giai đoạn tấn công và duy trì, theo dõi và phòng bệnh. Có ô tìm kiếm nhanh, mục lục dính theo cuộn trang, bảng thời gian điều trị theo thể bệnh.">
+<meta name="description" content="Thư viện lâm sàng tiếng Việt, tra cứu theo chuyên khoa: dịch tễ, chẩn đoán, phác đồ điều trị và phòng bệnh.">
+<meta name="claude:search" content="Thư viện lâm sàng tiếng Việt tra cứu theo chuyên khoa. Thanh bên liệt kê các chuyên khoa, mỗi chuyên khoa chứa các bài chuyên đề; có ô tìm kiếm và mục lục trong bài. Bài hiện có: bệnh Whitmore (melioidosis) với dịch tễ, lâm sàng, chẩn đoán vi sinh, phác đồ kháng sinh hai giai đoạn, theo dõi và phòng bệnh.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme:light dark;
-  --bg:light-dark(#f6f4ef,#14161a);
-  --ink:light-dark(#191b1e,#eceae4);
-  --muted:light-dark(#5c5f66,#a3a7ae);
-  --line:light-dark(#d9d5ca,#2d3138);
-  --card:light-dark(#fffefb,#1b1e23);
-  --accent:light-dark(#0f5c57,#6fd0c4);
-  --accent-ink:light-dark(#fffefb,#0d2522);
-  --flag:light-dark(#8c3a12,#f0a27a);
-}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Newsreader,Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-pre,.scroll{overflow-x:auto}
-code{overflow-wrap:anywhere}
-html{scroll-padding-top:84px}
-h1,h2,h3,.ui{font-family:"IBM Plex Sans",system-ui,sans-serif}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-
-/* ---- thanh trên ---- */
-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;gap:16px;align-items:center;min-height:62px;flex-wrap:wrap;padding:8px 0}
-.brand{font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:17px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-.brand span{color:var(--accent)}
-.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:44px}
-.search input{flex:1;border:0;background:none;color:inherit;font:16px/1.4 "IBM Plex Sans",sans-serif;min-height:42px;outline:none}
-.search svg{flex:none;opacity:.55}
-.search:focus-within{border-color:var(--accent)}
-
-/* ---- mở đầu ---- */
-.hero{padding:44px 0 34px;border-bottom:1px solid var(--line)}
-.hero h1{font-family:Newsreader,serif;font-weight:600;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 14px;max-width:16ch}
-.hero p{margin:0;max-width:62ch;color:var(--muted);font-size:18px}
-.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}
-.stats div{min-width:110px}
-.stats b{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:27px;font-weight:600;line-height:1.1}
-.stats small{color:var(--muted);font-family:"IBM Plex Sans",sans-serif;font-size:13px}
-
-/* ---- mục lục chủ đề ---- */
-.topics{padding:30px 0 10px}
-.topics h2,.article h2.sec{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 14px;font-family:"IBM Plex Sans",sans-serif}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.cards a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none}
-.cards a:hover{border-color:var(--accent)}
-.cards h3{margin:0 0 6px;font-size:17px;font-weight:600}
-.cards p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
-.cards .tag{display:inline-block;margin-top:10px;font-family:"IBM Plex Sans",sans-serif;font-size:12px;color:var(--accent)}
-.empty{color:var(--muted);padding:8px 0}
-
-/* ---- bài viết ---- */
-.article{display:grid;grid-template-columns:1fr;gap:34px;padding:34px 0 60px}
-@media(min-width:960px){.article{grid-template-columns:230px minmax(0,1fr);gap:48px}
-  nav.toc{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}}
-nav.toc ol{list-style:none;margin:0;padding:0;font-family:"IBM Plex Sans",sans-serif;font-size:14px}
-nav.toc li{margin:0 0 9px}
-nav.toc a{color:var(--muted);text-decoration:none;display:block;line-height:1.35}
-nav.toc a:hover,nav.toc a.on{color:var(--accent)}
-article{max-width:70ch}
-article h2{font-size:clamp(22px,3.4vw,27px);font-weight:600;margin:46px 0 12px;line-height:1.2;scroll-margin-top:84px}
-article h2:first-of-type{margin-top:0}
-article h3{font-size:18px;font-weight:600;margin:26px 0 8px}
-article p{margin:0 0 14px}
-article ul,article ol{margin:0 0 16px;padding-inline-start:22px}
-article li{margin:0 0 7px}
-.lede{font-size:19px;color:var(--muted)}
-.meta{font-family:"IBM Plex Sans",sans-serif;font-size:13px;color:var(--muted);margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.key{border-inline-start:3px solid var(--accent);padding:2px 0 2px 16px;margin:0 0 22px}
-.key p{margin:0 0 8px}
-.key p:last-child{margin:0}
-.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:22px 0;font-size:16px}
-.note b{font-family:"IBM Plex Sans",sans-serif;font-size:14px;display:block;margin-bottom:6px;color:var(--flag)}
-table{border-collapse:collapse;width:100%;margin:6px 0 20px;font-family:"IBM Plex Sans",sans-serif;font-size:15px}
-th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;font-size:13px;color:var(--muted)}
-tbody tr:hover{background:var(--card)}
-.src{font-size:15px;color:var(--muted)}
-.src li{margin-bottom:9px}
-footer{border-top:1px solid var(--line);padding:26px 0 40px;font-family:"IBM Plex Sans",sans-serif;font-size:14px;color:var(--muted)}
-@media(max-width:600px){
-  table{font-size:13px}
-  .scroll .name{position:sticky;inset-inline-start:0;width:36vw;background:var(--bg)}
-  .stack thead{display:none}
-  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
-  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
-  .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-size:12px}
-  .stack td:empty{display:none}
-}
-</style>
+<link rel="stylesheet" href="css/site.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<a class="skip ui" href="#noi-dung">Tới nội dung</a>
 
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="#top">Y khoa <span>· Covest</span></a>
+  <div class="bar">
+    <a class="brand" href="#" id="home-link">Y khoa <span>· Covest</span></a>
+    <button class="menu-btn ui" id="menu-btn" aria-expanded="false" aria-controls="side">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Chuyên khoa
+    </button>
     <label class="search" for="q">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Tìm chủ đề, triệu chứng, thuốc…" autocomplete="off">
+      <input id="q" type="search" placeholder="Tìm bệnh, triệu chứng, thuốc…" autocomplete="off">
     </label>
   </div>
 </header>
 
-<main id="top">
+<div class="shell">
+  <aside id="side" aria-label="Chuyên khoa">
+    <p class="side-h">CHUYÊN KHOA</p>
+    <div id="menu"></div>
+  </aside>
 
-<section class="hero">
-  <div class="wrap">
-    <h1>Kiến thức y khoa, viết lại cho dễ tra</h1>
-    <p>Thư viện chuyên đề tiếng Việt, mỗi bệnh một trang gọn: dịch tễ, lâm sàng, chẩn đoán, phác đồ, phòng bệnh. Xây dần theo từng chủ đề trao đổi, có dẫn nguồn ở cuối mỗi bài.</p>
-    <div class="stats ui">
-      <div><b>1</b><small>chuyên đề</small></div>
-      <div><b>29/12/2026</b><small>cập nhật gần nhất</small></div>
-      <div><b>Nhóm B</b><small>Whitmore trong danh mục bệnh truyền nhiễm</small></div>
+  <main id="noi-dung">
+    <div class="col" id="col">
+      <div id="view"></div>
+      <nav class="toc" id="toc" aria-label="Mục lục bài viết" hidden></nav>
     </div>
-  </div>
-</section>
-
-<section class="topics">
-  <div class="wrap">
-    <h2 class="ui">CHUYÊN ĐỀ</h2>
-    <div class="cards" id="cards"></div>
-    <p class="empty ui" id="empty" hidden>Chưa có chuyên đề nào khớp. Chủ đề mới sẽ được bổ sung dần.</p>
-  </div>
-</section>
-
-<div class="wrap article">
-  <nav class="toc" aria-label="Mục lục bài viết"><ol id="toc"></ol></nav>
-
-  <article id="whitmore">
-    <h2 id="s1">Bệnh Whitmore (melioidosis)</h2>
-    <p class="meta ui">Chuyên đề 01 · Bệnh truyền nhiễm · Cập nhật 29/12/2026 · Dành cho nhân viên y tế tham khảo</p>
-
-    <p class="lede">Nhiễm khuẩn do <i>Burkholderia pseudomallei</i>, vi khuẩn sống trong đất và nước ở vùng nhiệt đới. Bệnh nổi tiếng vì “bắt chước” nhiều bệnh khác: viêm phổi, lao, nhiễm khuẩn huyết, áp xe tạng, viêm xương. Chẩn đoán dựa vào nuôi cấy, và điều trị phải đủ dài qua hai giai đoạn, nếu không bệnh rất dễ tái phát.</p>
-
-    <div class="key">
-      <p><b>Ba điều cần nhớ.</b></p>
-      <p>1. Nghĩ tới Whitmore ở người <b>đái tháo đường</b> có sốt kéo dài, viêm phổi hoặc áp xe, nhất là sau tiếp xúc đất bùn, nước đọng, mưa lũ.</p>
-      <p>2. <b>Báo phòng xét nghiệm</b> khi nghi ngờ: vi khuẩn dễ bị bỏ qua như tạp khuẩn hoặc định danh nhầm thành <i>Burkholderia cepacia</i>.</p>
-      <p>3. Điều trị gồm <b>giai đoạn tấn công đường tĩnh mạch</b> rồi <b>giai đoạn duy trì đường uống nhiều tháng</b>. Bỏ dở giai đoạn duy trì là lý do tái phát thường gặp nhất.</p>
-    </div>
-
-    <h2 id="s2">Tác nhân và đường lây</h2>
-    <p><i>B. pseudomallei</i> là trực khuẩn Gram âm, hiếu khí, sống hoại sinh trong đất ẩm và nước mặt vùng nhiệt đới, đặc biệt ở ruộng lúa. Đây không phải bệnh lây từ động vật sang người theo nghĩa thông thường, mà là nhiễm khuẩn từ môi trường.</p>
-    <ul>
-      <li><b>Qua da:</b> đường vào thường gặp nhất, qua vết xước, vết loét, bỏng, hoặc chân tay trần ngâm bùn nước.</li>
-      <li><b>Qua đường hô hấp:</b> hít phải bụi đất hoặc hạt nước nhiễm khuẩn, hay gặp hơn sau mưa bão, gió lớn, và gắn với thể bệnh nặng.</li>
-      <li><b>Qua đường tiêu hóa:</b> uống nước nhiễm khuẩn.</li>
-      <li><b>Lây từ người sang người:</b> ghi nhận cực kỳ hiếm. Không cần cách ly hô hấp thường quy, nhưng cần cẩn trọng khi xử lý bệnh phẩm.</li>
-    </ul>
-    <p>Thời gian ủ bệnh trong nghiên cứu Darwin ở Úc là 1–21 ngày, trung vị 4 ngày, tính trên 70 bệnh nhân biết rõ thời điểm phơi nhiễm. Một tỷ lệ nhỏ bệnh khởi phát sau nhiều tháng tới nhiều năm do vi khuẩn tiềm ẩn rồi hoạt hóa, hiện tượng từng được gọi là “bom hẹn giờ Việt Nam” ở cựu binh Mỹ.</p>
-
-    <h2 id="s3">Dịch tễ</h2>
-    <p>Mô hình dự báo toàn cầu năm 2016 ước tính khoảng <b>165.000 ca mỗi năm</b> (khoảng tin cậy 68.000–412.000) và <b>89.000 ca tử vong</b> (36.000–227.000), nghĩa là gánh nặng tử vong tương đương bệnh sởi, trong khi bệnh gần như không được thống kê đầy đủ.</p>
-    <p>Tại Việt Nam, ca bệnh đầu tiên được mô tả năm 1925 ở vùng Sài Gòn. Bệnh được ghi nhận rải rác suốt nhiều thập niên, chủ yếu ở lính Pháp và lính Mỹ, còn ca bệnh ở người dân bản địa ít được báo cáo cho tới khi có các nghiên cứu hệ thống gần đây. Đến nay đã có ít nhất 36 bệnh viện thuộc 26 tỉnh thành ghi nhận ca xác định bằng nuôi cấy, với vùng nghi lưu hành cao ở Bắc Trung Bộ. Số liệu từ Việt Nam cho thấy tỷ lệ tử vong cao: trong nghiên cứu năm 2018 ở năm bệnh viện Bắc Trung Bộ, 18/36 bệnh nhân có theo dõi kết cục đã tử vong, trong đó 6 ca tử vong trong 48 giờ đầu nhập viện.</p>
-    <p>Bệnh mang tính mùa rõ rệt, tăng sau mưa lớn và ngập lụt. Ở Úc, 80% ca bệnh rơi vào mùa mưa. Năm 2026, Thái Lan ghi nhận 732 ca với 23 ca tử vong chỉ trong bốn tháng đầu năm, phần lớn là người làm nông.</p>
-    <p>Từ ngày 01/7/2026, melioidosis (Whitmore) nằm trong danh mục bệnh truyền nhiễm <b>nhóm B</b> theo Quyết định 1965/QĐ-BYT, nghĩa là thuộc nhóm bệnh nguy hiểm có khả năng lây truyền nhanh và có thể gây tử vong.</p>
-
-    <h2 id="s4">Yếu tố nguy cơ</h2>
-    <p>Khoảng ba phần tư bệnh nhân có ít nhất một bệnh nền. Trong nghiên cứu theo dõi 30 năm tại Darwin trên 1.148 ca xác định, phân bố như sau:</p>
-    <table class="stack">
-      <thead><tr><th>Yếu tố</th><th>Tỷ lệ</th><th>Ghi chú</th></tr></thead>
-      <tbody>
-        <tr><td>Đái tháo đường</td><td>45%</td><td>Yếu tố nguy cơ quan trọng nhất, ở cả Việt Nam</td></tr>
-        <tr><td>Lạm dụng rượu</td><td>40%</td><td>Thường đi kèm bệnh gan</td></tr>
-        <tr><td>Không có yếu tố nguy cơ nào</td><td>16%</td><td>Nhưng chỉ chiếm 2% số ca tử vong</td></tr>
-      </tbody>
-    </table>
-    <p>Các yếu tố khác: bệnh thận mạn, bệnh gan mạn, bệnh phổi mạn (COPD, giãn phế quản, xơ nang), ung thư, dùng thuốc ức chế miễn dịch, thalassemia. Nghề nghiệp phơi nhiễm đất nước, đặc biệt là nông dân trồng lúa, làm tăng nguy cơ. Nhiễm HIV không phải yếu tố nguy cơ nổi bật.</p>
-    <p>Trẻ em chiếm khoảng 4–10% số ca, và trên 80% trẻ mắc bệnh không có yếu tố nguy cơ nào.</p>
-
-    <h2 id="s5">Biểu hiện lâm sàng</h2>
-    <p>Bệnh cảnh rất đa dạng, từ áp xe da đơn độc ở người khỏe mạnh tới sốc nhiễm khuẩn tử vong trong vài ngày. Phân bố thể bệnh trong nghiên cứu Darwin:</p>
-    <table class="stack">
-      <thead><tr><th>Thể bệnh</th><th>Tỷ lệ</th></tr></thead>
-      <tbody>
-        <tr><td>Viêm phổi</td><td>52%</td></tr>
-        <tr><td>Nhiễm khuẩn huyết (có cấy máu dương)</td><td>56%</td></tr>
-        <tr><td>Áp xe da, mô mềm</td><td>13%</td></tr>
-        <tr><td>Nhiễm khuẩn huyết không xác định ổ nhiễm</td><td>11%</td></tr>
-        <tr><td>Sốc nhiễm khuẩn</td><td>21%</td></tr>
-        <tr><td>Áp xe tuyến tiền liệt (ở nam)</td><td>khoảng 20%</td></tr>
-        <tr><td>Áp xe lách / gan / thận</td><td>6% / 3% / 3%</td></tr>
-      </tbody>
-    </table>
-
-    <h3>Thể phổi</h3>
-    <p>Thể hay gặp nhất, từ viêm phế quản nhẹ tới viêm phổi hoại tử. Thường sốt cao, ho, đau ngực, khó thở; đờm có thể lẫn máu. X-quang hay gặp thâm nhiễm thùy trên, có thể tạo hang, rất dễ nhầm với <b>lao phổi</b>. Đây là chẩn đoán phân biệt quan trọng nhất ở Việt Nam, nhất là khi bệnh diễn tiến bán cấp hoặc mạn tính.</p>
-
-    <h3>Thể nhiễm khuẩn huyết</h3>
-    <p>Khởi phát đột ngột, sốt cao, tụt huyết áp, suy đa tạng, có thể kèm tổn thương da dạng mụn mủ rải rác. Tỷ lệ tử vong cao nhất và phần lớn tử vong xảy ra trong những ngày đầu, nên kháng sinh phù hợp phải được dùng sớm theo kinh nghiệm ở vùng lưu hành.</p>
-
-    <h3>Thể khu trú, áp xe</h3>
-    <p>Có thể gặp ở hầu như mọi cơ quan. Cần chủ động tìm ổ áp xe bằng siêu âm hoặc CT bụng, chậu, kể cả khi bệnh nhân không đau: gan, lách (hình ảnh nhiều ổ nhỏ kiểu “tổ ong” khá gợi ý), thận, tuyến tiền liệt, cơ, xương khớp. Trẻ em ở một số vùng hay gặp viêm mủ tuyến mang tai, một biểu hiện gần như đặc trưng.</p>
-
-    <h3>Thể thần kinh</h3>
-    <p>Hiếm nhưng nặng: viêm não tủy, liệt dây thần kinh sọ, yếu chi, áp xe não. Thể này cần phác đồ riêng, liều meropenem cao hơn và thời gian điều trị dài nhất.</p>
-
-    <h2 id="s6">Chẩn đoán</h2>
-    <h3>Nuôi cấy là tiêu chuẩn vàng</h3>
-    <p>Phân lập được <i>B. pseudomallei</i> từ bất kỳ bệnh phẩm nào là đủ để chẩn đoán xác định, vì đây không phải vi khuẩn thường trú. Nên cấy nhiều loại bệnh phẩm, nhiều lần: máu, đờm, nước tiểu, mủ, dịch ổ áp xe, dịch màng phổi, dịch não tủy, mô sinh thiết. Cấy máu, đờm và nước tiểu nên làm cho mọi ca nghi ngờ, kể cả khi không có triệu chứng ở cơ quan đó.</p>
-    <p>Lưu ý thực hành xét nghiệm:</p>
-    <ul>
-      <li><b>Báo trước cho phòng xét nghiệm</b> rằng đang nghi melioidosis, vừa để không bỏ sót vừa để bảo vệ nhân viên xét nghiệm.</li>
-      <li>Vi khuẩn mọc trên thạch máu và thạch chocolate; khuẩn lạc có thể cần tới 48 giờ, lúc đầu có ánh kim, về sau khô và nhăn nheo.</li>
-      <li>Môi trường chọn lọc như <b>thạch Ashdown</b> làm tăng khả năng phân lập từ bệnh phẩm có tạp khuẩn (đờm, mủ, phân); trên môi trường này khuẩn lạc có màu tím.</li>
-      <li>Hệ thống định danh tự động (Vitek 2, API 20NE) hay nhầm thành <i>B. cepacia</i>; MALDI-TOF chỉ đúng nếu cơ sở dữ liệu có loài này.</li>
-      <li><b>Kiểu kháng thuốc tự nhiên giúp gợi ý định danh:</b> nhạy amoxicillin/clavulanate nhưng kháng gentamicin và colistin. Một chủng Gram âm “kháng aminoglycoside mà nhạy co-amoxiclav” ở bệnh nhân vùng lưu hành phải được nghĩ tới ngay.</li>
-      <li>Cấy âm tính <b>không loại trừ</b> bệnh.</li>
-    </ul>
-
-    <h3>PCR và huyết thanh học</h3>
-    <p>PCR (thường dùng đích TTS1) có độ đặc hiệu rất cao, nhạy tốt trên mủ và đờm, kém hơn trên máu, và nhìn chung độ nhạy thấp hơn nuôi cấy. Huyết thanh học (phản ứng ngưng kết hồng cầu gián tiếp) ít giá trị trong chẩn đoán cấp ở vùng lưu hành vì nhiều người khỏe mạnh đã có kháng thể nền; chỉ nên xem là xét nghiệm hỗ trợ khi khó lấy bệnh phẩm, chẳng hạn thể thần kinh.</p>
-
-    <h3>Đánh giá lan tỏa</h3>
-    <p>Khi đã xác định bệnh, nên chụp X-quang hoặc CT ngực, siêu âm hoặc CT bụng chậu tìm áp xe gan, lách, thận, tuyến tiền liệt; cân nhắc hình ảnh thần kinh nếu có triệu chứng. Đánh giá này quyết định thời gian điều trị và nhu cầu dẫn lưu.</p>
-
-    <h2 id="s7">Điều trị</h2>
-    <div class="note">
-      <b>Lưu ý sử dụng</b>
-      Phần dưới tóm tắt Hướng dẫn chẩn đoán, điều trị bệnh Whitmore của Bộ Y tế (Quyết định 6101/QĐ-BYT) và hướng dẫn Darwin 2024, dùng để tra cứu nhanh. Liều cụ thể phải được hiệu chỉnh theo cân nặng, chức năng thận, kháng sinh đồ và tình trạng từng bệnh nhân.
-    </div>
-
-    <h3>Nguyên tắc</h3>
-    <p>Điều trị chia hai giai đoạn và không được rút ngắn:</p>
-    <ol>
-      <li><b>Giai đoạn tấn công:</b> kháng sinh đường tĩnh mạch, tối thiểu 2 tuần, kéo dài hơn theo vị trí và mức độ nhiễm trùng.</li>
-      <li><b>Giai đoạn duy trì (diệt khuẩn tồn dư):</b> kháng sinh đường uống, tối thiểu 3 tháng, tới 6 tháng với viêm xương và nhiễm trùng thần kinh trung ương.</li>
-    </ol>
-    <p>Vi khuẩn kháng tự nhiên với penicillin, ampicillin, cephalosporin thế hệ 1 và 2, aminoglycoside và colistin, nên các kháng sinh kinh nghiệm thông thường của viêm phổi hoặc nhiễm khuẩn huyết thường không bao phủ được.</p>
-
-    <h3>Giai đoạn tấn công</h3>
-    <table class="stack">
-      <thead><tr><th>Thuốc</th><th>Người lớn</th><th>Trẻ em</th></tr></thead>
-      <tbody>
-        <tr><td>Ceftazidim (lựa chọn đầu tay ở khoa thường)</td><td>2 g TM mỗi 6–8 giờ, tối đa 8 g/ngày</td><td>50 mg/kg mỗi 6–8 giờ, tối đa 2 g mỗi liều</td></tr>
-        <tr><td>Meropenem (ưu tiên khi bệnh nặng, hồi sức)</td><td>1 g truyền TM mỗi 8 giờ</td><td>25 mg/kg mỗi 8 giờ, tối đa 1 g mỗi liều</td></tr>
-        <tr><td>Meropenem cho thể thần kinh trung ương</td><td>2 g truyền TM mỗi 8 giờ (truyền kéo dài 3 giờ)</td><td>tăng gấp đôi liều thường</td></tr>
-        <tr><td>Imipenem/cilastatin</td><td>1 g truyền TM mỗi 8 giờ</td><td>25 mg/kg mỗi 8 giờ</td></tr>
-      </tbody>
-    </table>
-    <p>Có thể phối hợp thêm co-trimoxazole (TMP-SMX) ngay từ đầu với các thể sâu: viêm xương tủy, viêm khớp nhiễm khuẩn, nhiễm trùng tiết niệu sinh dục kể cả áp xe tuyến tiền liệt, nhiễm trùng da mô mềm và thể thần kinh.</p>
-    <p>Hiệu chỉnh liều theo mức lọc cầu thận. Dẫn lưu ổ áp xe khi tiếp cận được, và thời gian điều trị với ổ dịch sâu được tính từ lần dẫn lưu sau cùng. Kiểm soát đường huyết, hồi sức theo phác đồ nhiễm khuẩn huyết. Phình mạch nhiễm khuẩn cần phẫu thuật, và sau khi đặt mạch nhân tạo có thể phải dùng kháng sinh ức chế kéo dài, thậm chí suốt đời.</p>
-
-    <h3>Giai đoạn duy trì</h3>
-    <table class="stack">
-      <thead><tr><th>Thuốc</th><th>Liều</th><th>Ghi chú</th></tr></thead>
-      <tbody>
-        <tr><td>TMP-SMX (lựa chọn đầu tay)</td><td>Người lớn trên 60 kg: 320/1600 mg mỗi 12 giờ. 40–60 kg: 240/1200 mg mỗi 12 giờ. Trẻ em: 6–8 mg/kg TMP mỗi 12 giờ</td><td>Kèm acid folic 5 mg/ngày (trẻ em 0,1 mg/kg, tối đa 5 mg)</td></tr>
-        <tr><td>Doxycycline</td><td>100 mg, 2 lần/ngày</td><td>Lựa chọn thay thế; tránh ở trẻ nhỏ và phụ nữ có thai</td></tr>
-        <tr><td>Amoxicillin/clavulanate</td><td>60 mg/kg/ngày tính theo amoxicillin, chia 3 lần, tối đa 1000 mg mỗi lần</td><td>Ưu tiên cho phụ nữ có thai; tỷ lệ tái phát cao hơn TMP-SMX</td></tr>
-      </tbody>
-    </table>
-    <p>Hướng dẫn Darwin khuyến cáo <b>tăng liều TMP-SMX theo bậc</b> trong khoảng 8 ngày để giảm tác dụng phụ ở người lớn trên 60 kg có chức năng thận bình thường, trừ thể thần kinh thì dùng liều đủ ngay từ đầu. Bệnh nhân dưới 60 kg hoặc suy thận cần được chuyên khoa truyền nhiễm tính liều.</p>
-
-    <h3>Thời gian điều trị theo thể bệnh</h3>
-    <table class="stack">
-      <thead><tr><th>Thể bệnh</th><th>Tấn công (TM)</th><th>Duy trì (uống)</th></tr></thead>
-      <tbody>
-        <tr><td>Áp xe da đơn thuần</td><td>2 tuần</td><td>3 tháng</td></tr>
-        <tr><td>Nhiễm khuẩn huyết không rõ ổ nhiễm</td><td>2 tuần</td><td>3 tháng</td></tr>
-        <tr><td>Viêm phổi một thùy, cấy máu âm, không nằm hồi sức</td><td>2 tuần</td><td>3 tháng</td></tr>
-        <tr><td>Viêm phổi nhiều thùy, hoặc một thùy kèm cấy máu dương</td><td>3 tuần</td><td>3 tháng</td></tr>
-        <tr><td>Viêm phổi kèm hạch trung thất, hoặc phải nằm hồi sức</td><td>4 tuần</td><td>3 tháng</td></tr>
-        <tr><td>Áp xe tạng sâu, viêm khớp nhiễm khuẩn</td><td>4 tuần</td><td>3 tháng</td></tr>
-        <tr><td>Viêm xương tủy</td><td>6 tuần</td><td>6 tháng</td></tr>
-        <tr><td>Nhiễm trùng thần kinh trung ương, phình mạch nhiễm khuẩn</td><td>8 tuần</td><td>6 tháng</td></tr>
-      </tbody>
-    </table>
-
-    <h2 id="s8">Theo dõi và tái phát</h2>
-    <ul>
-      <li>Theo dõi công thức máu có bạch cầu ái toan, ure, creatinin, điện giải, men gan và CRP định kỳ; khi dùng TMP-SMX đường uống nên xét nghiệm và khám lại ít nhất mỗi tháng.</li>
-      <li>Tác dụng không mong muốn cần cảnh giác: tổn thương thận cấp (creatinin tăng trên 20%), tăng kali máu, ức chế tủy, tăng bạch cầu ái toan, buồn nôn, phát ban, và các phản ứng nặng như hội chứng Stevens-Johnson hay DRESS, khi đó phải ngừng thuốc.</li>
-      <li>Tái phát gặp ở khoảng 5% bệnh nhân trong nghiên cứu Darwin, phần lớn trong 1–2 năm đầu; khoảng một nửa số trường hợp tái phát thực chất là nhiễm mới do phơi nhiễm lại. Nguyên nhân hàng đầu của tái phát thật sự là tuân thủ kém hoặc rút ngắn giai đoạn duy trì.</li>
-      <li>Làm lại kháng sinh đồ nếu bệnh tái phát trong khi đang điều trị, hoặc nhập viện lại vì melioidosis sau khi đã kết thúc phác đồ.</li>
-      <li>Tỷ lệ tử vong chung 10–40% tùy nơi; ở nơi có hồi sức tốt và chẩn đoán sớm có thể đưa xuống dưới 10%, trong khi ở nhiều cơ sở thiếu chẩn đoán vi sinh con số còn rất cao.</li>
-    </ul>
-
-    <h2 id="s9">Phòng bệnh</h2>
-    <p>Chưa có vắc xin. Dự phòng dựa vào giảm phơi nhiễm, đặc biệt với người có bệnh nền và sau mưa lũ:</p>
-    <ul>
-      <li>Hạn chế tiếp xúc trực tiếp với đất, bùn, nước đọng, nhất là vùng ngập sau mưa bão.</li>
-      <li>Đi ủng, giày kín, đeo găng tay khi làm ruộng, làm vườn, dọn vệ sinh hoặc thu gom rác sau lũ. Không đi chân trần trên đất ẩm, bùn lầy.</li>
-      <li>Che kín và chăm sóc vết thương hở, vết loét, vết bỏng; rửa sạch ngay sau khi tiếp xúc đất bùn.</li>
-      <li>Rửa tay bằng xà phòng sau lao động và trước khi ăn uống; dùng nước sạch, ăn chín uống sôi.</li>
-      <li>Hạn chế tắm, bơi ở nguồn nước nghi ô nhiễm, đặc biệt khi đang có vết thương. Không để trẻ chơi ở vùng nước bẩn.</li>
-      <li>Người đái tháo đường, bệnh thận, bệnh gan, bệnh phổi mạn hoặc suy giảm miễn dịch cần thận trọng hơn cả, và nên đi khám sớm khi sốt kéo dài không rõ nguyên nhân.</li>
-    </ul>
-    <p>Dự phòng sau phơi nhiễm bằng kháng sinh (TMP-SMX là lựa chọn đầu, thay thế bằng amoxicillin/clavulanate hoặc doxycycline) được đặt ra cho phơi nhiễm nguy cơ cao trong phòng xét nghiệm, với thời gian 21 ngày theo hướng dẫn của CDC Hoa Kỳ. Không áp dụng thường quy cho phơi nhiễm môi trường thông thường.</p>
-
-    <h2 id="s10">Nguồn tham khảo</h2>
-    <ol class="src">
-      <li>Bộ Y tế. Quyết định 6101/QĐ-BYT ngày 30/12/2019, Hướng dẫn chẩn đoán, điều trị bệnh Whitmore. <a href="https://luatvietnam.vn/y-te/quyet-dinh-6101-qd-byt-2019-huong-dan-chan-doan-dieu-tri-benh-whitmore-179863-d1.html">luatvietnam.vn</a></li>
-      <li>Bộ Y tế. Quyết định 1965/QĐ-BYT ngày 01/7/2026, Danh mục bệnh truyền nhiễm thuộc các nhóm. <a href="https://luatvietnam.vn/y-te/quyet-dinh-1965-qd-byt-2026-ban-hanh-danh-muc-benh-truyen-nhiem-thuoc-cac-nhom-439367-d1.html">luatvietnam.vn</a></li>
-      <li>NT Health. The 2024 revised Darwin Melioidosis Treatment Guideline. <a href="https://digitallibrary.health.nt.gov.au/nthealthserver/api/core/bitstreams/78de80ef-afe5-4aea-860a-6ea801354542/content">digitallibrary.health.nt.gov.au</a></li>
-      <li>Currie BJ và cộng sự. The Darwin Prospective Melioidosis Study: a 30-year prospective, observational investigation. <i>Lancet Infect Dis</i> 2021. <a href="https://ora.ox.ac.uk/objects/uuid:15abce33-e747-48fc-91cf-06568ce937c7">ora.ox.ac.uk</a></li>
-      <li>Limmathurotsakul D và cộng sự. Predicted global distribution of <i>Burkholderia pseudomallei</i> and burden of melioidosis. <i>Nat Microbiol</i> 2016. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4746747">PMC4746747</a></li>
-      <li>Trinh TT và cộng sự. Melioidosis in Vietnam: Recently Improved Recognition but still an Uncertain Disease Burden. <i>Trop Med Infect Dis</i> 2018. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6073866">PMC6073866</a></li>
-      <li>CDC. Clinical Overview of Melioidosis. <a href="https://www.cdc.gov/melioidosis/hcp/clinical-overview/">cdc.gov</a></li>
-      <li>Communicable Diseases Network Australia. Melioidosis laboratory case definition. <a href="https://www.cdc.gov.au/sites/default/files/2025-12/melioidosis-laboratory-case-definition.pdf">cdc.gov.au</a></li>
-      <li>Karunanayake P. Melioidosis: clinical aspects. <i>Clin Med</i> 2022. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8813014">PMC8813014</a></li>
-      <li>Cục Phòng bệnh, Bộ Y tế. Khuyến cáo phòng chống bệnh Whitmore, 4/2026. <a href="https://suckhoedoisong.vn/benh-whitmore-lam-23-nguoi-tu-vong-tai-thai-lan-bo-y-te-khuyen-cao-nguoi-dan-8-bien-phap-phong-chong-16926042210294585.htm">suckhoedoisong.vn</a></li>
-    </ol>
-  </article>
+  </main>
 </div>
 
-</main>
-
 <footer>
-  <div class="wrap">
-    Y khoa · Covest — thư viện kiến thức nội bộ, xây dựng dần theo từng chuyên đề. Nội dung dùng để tham khảo chuyên môn, không thay thế quyết định lâm sàng trên từng người bệnh.
-  </div>
+  <div>Y khoa · Covest — nội dung tham khảo chuyên môn, không thay thế đánh giá lâm sàng trên từng người bệnh.</div>
 </footer>
 
-<script>
-{
-  const topics=[
-    {id:'whitmore',title:'Bệnh Whitmore (melioidosis)',cat:'Bệnh truyền nhiễm',date:'29/12/2026',
-     desc:'Nhiễm Burkholderia pseudomallei từ đất và nước. Dịch tễ Việt Nam, bệnh cảnh đa dạng, chẩn đoán vi sinh và phác đồ hai giai đoạn.',
-     keys:'whitmore melioidosis burkholderia pseudomallei viem phoi nhiem khuan huyet ap xe ceftazidim meropenem co-trimoxazole tmp-smx dai thao duong lao mua lu dat bun'}
-  ];
-  const cards=document.getElementById('cards'),empty=document.getElementById('empty'),q=document.getElementById('q');
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
-
-  function render(term){
-    const t=norm(term||'').trim();
-    const hits=topics.filter(x=>!t||norm(x.title+' '+x.desc+' '+x.keys+' '+x.cat).includes(t));
-    cards.innerHTML=hits.map(x=>`<a href="#${esc(x.id)}"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><span class="tag ui">${esc(x.cat)} · ${esc(x.date)}</span></a>`).join('');
-    empty.hidden=hits.length>0;
-  }
-  render('');
-  q.addEventListener('input',e=>render(e.target.value));
-
-  // Mục lục dựng từ các h2 của bài
-  const heads=[...document.querySelectorAll('article h2[id]')];
-  const toc=document.getElementById('toc');
-  toc.innerHTML=heads.map(h=>`<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join('');
-  const links=[...toc.querySelectorAll('a')];
-  const spy=new IntersectionObserver(es=>{
-    es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}});
-  },{rootMargin:'-80px 0px -70% 0px'});
-  heads.forEach(h=>spy.observe(h));
-}
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>

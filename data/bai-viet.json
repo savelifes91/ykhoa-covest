@@ -1,0 +1,30 @@
+{
+  "capNhat": "29/12/2026",
+  "chuyenKhoa": [
+    { "id": "truyen-nhiem", "ten": "Truyền nhiễm" },
+    { "id": "ho-hap", "ten": "Hô hấp" },
+    { "id": "tim-mach", "ten": "Tim mạch" },
+    { "id": "tieu-hoa", "ten": "Tiêu hóa – Gan mật" },
+    { "id": "than-tiet-nieu", "ten": "Thận – Tiết niệu" },
+    { "id": "noi-tiet", "ten": "Nội tiết – Chuyển hóa" },
+    { "id": "than-kinh", "ten": "Thần kinh" },
+    { "id": "huyet-hoc", "ten": "Huyết học" },
+    { "id": "co-xuong-khop", "ten": "Cơ xương khớp" },
+    { "id": "da-lieu", "ten": "Da liễu" },
+    { "id": "nhi", "ten": "Nhi khoa" },
+    { "id": "san-phu", "ten": "Sản phụ khoa" },
+    { "id": "cap-cuu", "ten": "Cấp cứu – Hồi sức" },
+    { "id": "ung-buou", "ten": "Ung bướu" },
+    { "id": "duoc-lam-sang", "ten": "Dược lâm sàng – Kháng sinh" }
+  ],
+  "baiViet": [
+    {
+      "id": "whitmore",
+      "tieuDe": "Bệnh Whitmore (melioidosis)",
+      "chuyenKhoa": "truyen-nhiem",
+      "ngay": "29/12/2026",
+      "tomTat": "Nhiễm Burkholderia pseudomallei từ đất và nước. Dịch tễ Việt Nam, bệnh cảnh đa dạng, chẩn đoán vi sinh và phác đồ hai giai đoạn.",
+      "tuKhoa": "whitmore melioidosis burkholderia pseudomallei viêm phổi nhiễm khuẩn huyết áp xe ceftazidim meropenem co-trimoxazole tmp-smx đái tháo đường lao mưa lũ đất bùn"
+    }
+  ]
+}
