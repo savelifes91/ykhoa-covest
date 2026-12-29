@@ -5,6 +5,22 @@
   const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 
   let DATA = { chuyenKhoa: [], baiViet: [], capNhat: '' };
+
+  function tai(url) {
+    return new Promise((ok, loi) => {
+      const xhr = () => {
+        try {
+          const x = new XMLHttpRequest();
+          x.open('GET', url, true);
+          x.onload = () => (x.status >= 200 && x.status < 400 ? ok(x.responseText) : loi(new Error(x.status)));
+          x.onerror = () => loi(new Error('xhr'));
+          x.send();
+        } catch (e) { loi(e); }
+      };
+      if (!window.fetch) return xhr();
+      fetch(url).then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status)))).then(ok, xhr);
+    });
+  }
   const cache = new Map();
 
   const bySpec = id => DATA.baiViet.filter(b => b.chuyenKhoa === id);
@@ -74,12 +90,10 @@
     let html = cache.get(id);
     if (html == null) {
       try {
-        const r = await fetch(`bai/${id}.html`);
-        if (!r.ok) throw new Error(r.status);
-        html = await r.text();
+        html = await tai(`bai/${id}.html`);
         cache.set(id, html);
       } catch (e) {
-        view.innerHTML = '<article><p class="empty">Không tải được nội dung bài. Vui lòng tải lại trang.</p></article>';
+        view.innerHTML = `<article><p class="empty">Không tải được nội dung bài. <a href="bai/${id}.html">Mở bài ở trang riêng</a>.</p></article>`;
         return;
       }
     }
@@ -160,8 +174,12 @@
 
   addEventListener('hashchange', route);
 
-  fetch('data/bai-viet.json')
-    .then(r => r.json())
-    .then(d => { DATA = d; route(); })
-    .catch(() => { view.innerHTML = '<article><p class="empty">Không tải được danh mục bài viết.</p></article>'; });
+  const kho = document.getElementById('muc-luc');
+  if (kho) {
+    try { DATA = JSON.parse(kho.textContent); } catch (e) { DATA = { chuyenKhoa: [], baiViet: [], capNhat: '' }; }
+    route();
+  } else {
+    tai('data/bai-viet.json').then(t => { DATA = JSON.parse(t); route(); },
+      () => { view.innerHTML = '<article><p class="empty">Không tải được danh mục bài viết.</p></article>'; });
+  }
 }
