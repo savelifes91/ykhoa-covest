@@ -10,7 +10,10 @@
   const bySpec = id => DATA.baiViet.filter(b => b.chuyenKhoa === id);
   const specOf = id => DATA.chuyenKhoa.find(c => c.id === id);
   const artOf  = id => DATA.baiViet.find(b => b.id === id);
-  const hit = (b, t) => !t || norm([b.tieuDe, b.tomTat, b.tuKhoa, specOf(b.chuyenKhoa)?.ten].join(' ')).includes(t);
+  const tenKhoa = id => { const c = specOf(id); return c ? c.ten : ''; };
+  const byId = (root, id) => { try { return root.querySelector('[id="' + String(id).replace(/"/g, '\\"') + '"]'); } catch (e) { return null; } };
+  const goTo = el => { if (el) { if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+  const hit = (b, t) => !t || norm([b.tieuDe, b.tomTat, b.tuKhoa, tenKhoa(b.chuyenKhoa)].join(' ')).includes(t);
 
   /* ---------- thanh bên ---------- */
   function drawMenu(term) {
@@ -35,7 +38,7 @@
     const soKhoa = new Set(DATA.baiViet.map(b => b.chuyenKhoa)).size;
 
     const card = b => `<a href="#${esc(b.id)}"><h3>${esc(b.tieuDe)}</h3><p>${esc(b.tomTat)}</p>
-      <span class="tag ui">${esc(specOf(b.chuyenKhoa)?.ten || '')} · ${esc(b.ngay)}</span></a>`;
+      <span class="tag ui">${esc(tenKhoa(b.chuyenKhoa))} · ${esc(b.ngay)}</span></a>`;
 
     const khoaCards = DATA.chuyenKhoa.filter(c => bySpec(c.id).length).map(c => {
       const bs = bySpec(c.id);
@@ -99,7 +102,7 @@
     d.addEventListener('click', ev => {
       const a = ev.target.closest('a'); if (!a) return;
       ev.preventDefault(); d.open = false;
-      art.querySelector('#' + CSS.escape(a.getAttribute('href').slice(1)))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      goTo(byId(art, a.getAttribute('href').slice(1)));
     });
   }
 
@@ -110,22 +113,23 @@
     toc.hidden = false; col.classList.add('has-toc');
     const links = [...toc.querySelectorAll('a')];
     if (window.__spy) window.__spy.disconnect();
+    if (!('IntersectionObserver' in window)) return;
     window.__spy = new IntersectionObserver(es => {
       es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); });
     }, { rootMargin: '-80px 0px -70% 0px' });
     hs.forEach(h => window.__spy.observe(h));
     links.forEach(a => a.addEventListener('click', ev => {
       ev.preventDefault();
-      view.querySelector('#' + CSS.escape(a.getAttribute('href').slice(1)))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      goTo(byId(view, a.getAttribute('href').slice(1)));
     }));
   }
 
   /* ---------- điều hướng ---------- */
   function route() {
     const id = location.hash.replace(/^#/, '');
-    if (id && !artOf(id) && view.querySelector('#' + CSS.escape(id))) {
-      view.querySelector('#' + CSS.escape(id)).scrollIntoView({ block: 'start' });
-      return;
+    if (id && !artOf(id)) {
+      const el = byId(view, id);
+      if (el) { el.scrollIntoView({ block: 'start' }); return; }
     }
     if (id && artOf(id)) drawArticle(id); else drawHome(q.value);
     drawMenu(q.value);
