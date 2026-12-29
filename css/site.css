@@ -37,7 +37,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 aside{border-inline-end:1px solid var(--line);padding:22px 18px 60px;position:sticky;top:62px;align-self:start;max-height:calc(100vh - 62px);overflow:auto}
 main{padding:30px 28px 70px;min-width:0}
 .col{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;max-width:1120px}
-@media(min-width:1180px){.col.has-toc{grid-template-columns:minmax(0,74ch) minmax(186px,206px);gap:52px;justify-content:start;max-width:none}}
+@media(min-width:1180px){.col.has-toc{grid-template-columns:minmax(0,84ch) minmax(190px,210px);gap:56px;justify-content:start;max-width:none}}
 
 /* ---------- menu chuyên khoa ---------- */
 .side-h{font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);margin:0 0 12px}
@@ -75,7 +75,7 @@ main{padding:30px 28px 70px;min-width:0}
 .empty{color:var(--muted);font-family:"IBM Plex Sans",sans-serif}
 
 /* ---------- bài viết ---------- */
-article{max-width:74ch}
+article{max-width:84ch}
 article h1{font-size:clamp(28px,4.4vw,40px);font-weight:600;line-height:1.12;margin:0 0 10px;font-family:Newsreader,serif}
 article h2{font-size:clamp(21px,3.2vw,26px);font-weight:600;margin:44px 0 12px;line-height:1.2;scroll-margin-top:84px}
 article h3{font-size:18px;font-weight:600;margin:26px 0 8px}
