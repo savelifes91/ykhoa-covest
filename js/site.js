@@ -81,9 +81,26 @@
       }
     }
     view.innerHTML = `<article>${html}</article>`;
+    addMiniToc();
     document.title = `${b.tieuDe} · Y khoa Covest`;
     buildToc();
     window.scrollTo(0, 0);
+  }
+
+  function addMiniToc() {
+    const art = view.querySelector('article');
+    const hs = [...art.querySelectorAll('h2[id]')];
+    const h1 = art.querySelector('h1'), meta = art.querySelector('.meta');
+    if (hs.length < 3 || !h1) return;
+    const d = document.createElement('details');
+    d.className = 'toc-m';
+    d.innerHTML = `<summary>Mục lục bài (${hs.length} mục)</summary><ol>${hs.map(h => `<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol>`;
+    (meta || h1).after(d);
+    d.addEventListener('click', ev => {
+      const a = ev.target.closest('a'); if (!a) return;
+      ev.preventDefault(); d.open = false;
+      art.querySelector('#' + CSS.escape(a.getAttribute('href').slice(1)))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
 
   function buildToc() {
@@ -106,6 +123,10 @@
   /* ---------- điều hướng ---------- */
   function route() {
     const id = location.hash.replace(/^#/, '');
+    if (id && !artOf(id) && view.querySelector('#' + CSS.escape(id))) {
+      view.querySelector('#' + CSS.escape(id)).scrollIntoView({ block: 'start' });
+      return;
+    }
     if (id && artOf(id)) drawArticle(id); else drawHome(q.value);
     drawMenu(q.value);
     if (innerWidth <= 1000) closeSide();
