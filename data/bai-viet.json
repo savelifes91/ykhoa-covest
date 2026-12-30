@@ -1,5 +1,5 @@
 {
-  "capNhat": "29/12/2026",
+  "capNhat": "30/12/2026",
   "chuyenKhoa": [
     { "id": "truyen-nhiem", "ten": "Truyền nhiễm" },
     { "id": "ho-hap", "ten": "Hô hấp" },
@@ -18,6 +18,14 @@
     { "id": "duoc-lam-sang", "ten": "Dược lâm sàng – Kháng sinh" }
   ],
   "baiViet": [
+    {
+      "id": "sot-mo",
+      "tieuDe": "Sốt mò (scrub typhus)",
+      "chuyenKhoa": "truyen-nhiem",
+      "ngay": "30/12/2026",
+      "tomTat": "Nhiễm Orientia tsutsugamushi do ấu trùng mò đốt. Vết loét đặc trưng, chẩn đoán phân biệt sốt cấp, doxycycline, azithromycin và phác đồ cho thể nặng.",
+      "tuKhoa": "sốt mò scrub typhus orientia tsutsugamushi rickettsia ấu trùng mò vết loét eschar vảy đen phát ban hạch to sốt kéo dài men gan tăng giảm tiểu cầu doxycycline azithromycin chloramphenicol ARDS viêm não viêm cơ tim thai kỳ trẻ em"
+    },
     {
       "id": "whitmore",
       "tieuDe": "Bệnh Whitmore (melioidosis)",
